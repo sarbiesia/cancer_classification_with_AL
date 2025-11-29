@@ -1,13 +1,15 @@
 import pandas as pd
 import os
 
+SEED = 38
+
 # Definir caminhos relativos
 csv_paths = {
     "Original Dataset": {
         # Kaggle
-        "Kaggle Baseline": "EficientNet/orig_all_metrics/baseline/seed_38/training_progress.csv",
-        "Kaggle AL": "Xana/orig_dataset/all_metrics/seed_38/active_learning_progress.csv",
-        "Kaggle CV": "João/original_dataset/all_metrics/active_learning_progress_0.csv",  # fold 0
+        "Kaggle Baseline": f"Kaggle/orig_all_metrics/Baseline/seed_{SEED}/training_progress.csv",
+        "Kaggle AL": f"Kaggle/orig_all_metrics/ActiveLearning/seed_{SEED}/active_learning_progress.csv",
+        "Kaggle CV": f"Kaggle/orig_all_metrics/CrossValidation/active_learning_progress_0.csv",  # fold 0
         # EfficientNet
         "EfficientNet Baseline": "EficientNet/orig_all_metrics/baseline/seed_38/training_progress.csv",
         "EfficientNet AL": "EficientNet/orig_all_metrics/active_learning/seed_38/active_learning_progress.csv",
