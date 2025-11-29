@@ -34,21 +34,18 @@ def load_active_learning(path):
 # ===============================================================
 def load_cross_val(pattern_path):
     dfs = []
-    for i in range(0, 5):     # 5 folds
-        path = pattern_path.format(i)
-        df = pd.read_csv(path)
+    for i in range(5):  # 5 folds
+        df = pd.read_csv(pattern_path.format(i))
         df.columns = df.columns.str.strip()
         dfs.append(df)
 
-    # garantir que todas têm o mesmo número de iterações
     min_len = min(len(df) for df in dfs)
     dfs = [df.iloc[:min_len] for df in dfs]
 
-    # média das colunas relevantes
     f1_mean = np.mean([df["F1-score"].values for df in dfs], axis=0)
     data_pct_mean = np.mean([df["% Training Data"].values for df in dfs], axis=0)
     iters = dfs[0]["Iteration"].values
-    
+
     return iters, f1_mean, data_pct_mean
 
 
@@ -70,6 +67,8 @@ def plot_f1_vs_iterations(baseline_x, baseline_f1,
     plt.ylabel("F1-score")
     plt.grid()
     plt.legend()
+    plt.title("F1-score: Baseline vs Active Learning" if cv_x is None
+              else "F1-score: Baseline vs Active Learning vs Cross-Validation")
 
     plt.savefig(save_path)
     plt.close()
@@ -84,13 +83,13 @@ def plot_efficiency(baseline_f1,
                     save_path):
 
     baseline_max = baseline_f1.max()
-
     al_relative = (al_f1 / baseline_max) * 100
 
     plt.figure(figsize=(8, 5))
     plt.plot(al_relative, al_pct, linewidth=2, label="Active Learning")
 
     if cv_f1 is not None:
+        cv_relative = (cv_f1 / baseline_max) * 100
         plt.plot(cv_relative, cv_pct, linewidth=2, label="Cross Validation (média)")
 
     plt.xlabel("% do F1-score do baseline atingido")
@@ -104,7 +103,7 @@ def plot_efficiency(baseline_f1,
 
 
 # ===============================================================
-# Função principal para cada dataset
+# Função principal
 # ===============================================================
 def run_comparison(baseline_path,
                    al_path,
@@ -145,56 +144,66 @@ def run_comparison(baseline_path,
 
 
 # ===============================================================
-# EXECUÇÃO PARA ORIGINAL E MERGED
+# EXECUÇÃO — ALL PATHS NOW MATCH EXACTLY YOUR FOLDER TREE
 # ===============================================================
 if __name__ == "__main__":
 
-    # ORIGINAL DATASET ====================================================
+    # ============================================================
+    # KAGGLE (ORIGINAL)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/Kaggle/orig_all_metrics/seed_38/training_progress.csv",
-        al_path="../graphs/Xana/orig_dataset/all_metrics/seed_38/active_learning_progress.csv",
-        cv_pattern="../graphs/João/original_dataset/all_metrics/active_learning_progress_{}.csv",
-        output_folder="./plots/original/"
+        baseline_path="../graphs/Kaggle/orig_all_metrics/Baseline/seed_38/training_progress.csv",
+        al_path="../graphs/Kaggle/orig_all_metrics/ActiveLearning/seed_38/active_learning_progress.csv",
+        cv_pattern="../graphs/Kaggle/orig_all_metrics/active_learning_progress_{}.csv",
+        output_folder="./plots/Kaggle/original/"
     )
 
-    # MERGED DATASET ======================================================
+    # ============================================================
+    # KAGGLE (MERGED)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/Kaggle/merged_all_seed/seed_38/training_progress.csv",
-        al_path="../graphs/Xana/merged_all_metrics/seed_38/active_learning_progress.csv",
-        cv_pattern="../graphs/João/merged_datasets/noval/active_learning_progress_{}.csv",
-        output_folder="./plots/merged/"
+        baseline_path="../graphs/Kaggle/merged_all_seed/Baseline/seed_38/training_progress.csv",
+        al_path="../graphs/Kaggle/merged_all_seed/ActiveLearning/seed_38/active_learning_progress.csv",
+        cv_pattern="../graphs/Kaggle/merged_all_seed/active_learning_progress_{}.csv",
+        output_folder="./plots/Kaggle/merged/"
     )
 
-    # OTHER MODELS
-
-        # random forest
+    # ============================================================
+    # RANDOM FOREST (ORIGINAL)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/Natalia/original_dataset/rf_baseline_epochs.csv",
-        al_path="../graphs/Natalia/original_dataset/active_learning_progress.csv",
+        baseline_path="../graphs/RandomForest/original_dataset/rf_baseline_epochs.csv",
+        al_path="../graphs/RandomForest/original_dataset/active_learning_progress.csv",
         cv_pattern=None,
-        output_folder="./plots/RandomForest/original"
+        output_folder="./plots/RandomForest/original/"
     )
 
+    # ============================================================
+    # RANDOM FOREST (MERGED)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/Natalia/merged_dataset/rf_baseline_epochs.csv",
-        al_path="../graphs/Natalia/merged_dataset/active_learning_progress.csv",
+        baseline_path="../graphs/RandomForest/merged_dataset/rf_baseline_epochs.csv",
+        al_path="../graphs/RandomForest/merged_dataset/active_learning_progress.csv",
         cv_pattern=None,
-        output_folder="./plots/RandomForest/merged"
+        output_folder="./plots/RandomForest/merged/"
     )
 
-        # Eficient Net
+    # ============================================================
+    # EFFICIENTNET (ORIGINAL)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/EficientNet/orig_all_metrics/baseline/seed_38/training_progress.csv",
-        al_path="../graphs/EficientNet/orig_all_metrics/active_learning/seed_38/active_learning_progress.csv",
-        cv_pattern= None,
-        output_folder="./plots/EficientNet/original"
+        baseline_path="../graphs/EfficientNet/orig_all_metrics/baseline/seed_38/training_progress.csv",
+        al_path="../graphs/EfficientNet/orig_all_metrics/active_learning/seed_38/active_learning_progress.csv",
+        cv_pattern=None,
+        output_folder="./plots/EfficientNet/original/"
     )
 
+    # ============================================================
+    # EFFICIENTNET (MERGED)
+    # ============================================================
     run_comparison(
-        baseline_path="../graphs/EficientNet/merged_all_metrics/baseline/seed_38/training_progress.csv",
-        al_path="../graphs/EficientNet/merged_all_metrics/active_learning/seed_38/active_learning_progress.csv",
-        cv_pattern= None,
-        output_folder="./plots/EficientNet/merged"
+        baseline_path="../graphs/EfficientNet/merged_all_metrics/baseline/seed_38/training_progress.csv",
+        al_path="../graphs/EfficientNet/merged_all_metrics/active_learning/seed_38/active_learning_progress.csv",
+        cv_pattern=None,
+        output_folder="./plots/EfficientNet/merged/"
     )
-
-    
