@@ -1,0 +1,2 @@
+Initial images, Images per iteration, Epochs, Batch size, Iterations, Train Acc, Val Acc, Test Acc, Trainin Data Used
+50, 50, 5, 32, 150, 0.9947, 0.7174, 0.8899, 47.12%

@@ -1,0 +1,10 @@
+By accuracy:
+
+Train Accuracy, Test Accuracy, Top-2 Test, Train Loss, Test Loss, Precision, Recall, F1-Score
+0.9695, 0.6496, 0.8090, 0.0867, 2.3926, 0.3659, 0.3974, 0.3470
+
+
+by f1-score:
+
+Test Accuracy, test loss, Top-2 Test Accuracy, Precision, Recall, F1-Score:
+0.7414, 1.7830, 0.8699, 0.5363, 0.4208, 0.4464
