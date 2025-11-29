@@ -68,10 +68,6 @@ def plot_f1_vs_iterations(baseline_x, baseline_f1,
 
     plt.xlabel("Iteração / Época")
     plt.ylabel("F1-score")
-    if cv_x is not None:
-        plt.title("F1-score: Baseline vs Active Learning vs Cross-Validation")
-    else:
-        plt.title("F1-score: Baseline vs Active Learning")
     plt.grid()
     plt.legend()
 
@@ -90,9 +86,6 @@ def plot_efficiency(baseline_f1,
     baseline_max = baseline_f1.max()
 
     al_relative = (al_f1 / baseline_max) * 100
-
-    if cv_f1 is not None:
-        cv_relative = (cv_f1 / baseline_max) * 100
 
     plt.figure(figsize=(8, 5))
     plt.plot(al_relative, al_pct, linewidth=2, label="Active Learning")
