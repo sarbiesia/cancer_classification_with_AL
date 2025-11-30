@@ -112,19 +112,19 @@ def run_comparison(baseline_path,
 
     ensure_dir(output_folder)
 
-    print(f"→ A carregar baseline: {baseline_path}")
+    print(f"→ Loading baseline: {baseline_path}")
     base_x, base_f1 = load_baseline(baseline_path)
 
-    print(f"→ A carregar Active Learning: {al_path}")
+    print(f"→ Loading Active Learning: {al_path}")
     al_x, al_f1, al_pct = load_active_learning(al_path)
 
     if cv_pattern is not None:
-        print(f"→ A carregar Cross-Validation: {cv_pattern}")
+        print(f"→ Loading Cross-Validation: {cv_pattern}")
         cv_x, cv_f1, cv_pct = load_cross_val(cv_pattern)
     else:
         cv_x, cv_f1, cv_pct = None, None, None
 
-    print("→ A gerar gráficos...")
+    print("→ Generating grafics...")
 
     plot_f1_vs_iterations(
         base_x, base_f1,
@@ -154,7 +154,7 @@ if __name__ == "__main__":
     run_comparison(
         baseline_path="../graphs/Kaggle/orig_all_metrics/Baseline/seed_38/training_progress.csv",
         al_path="../graphs/Kaggle/orig_all_metrics/ActiveLearning/seed_38/active_learning_progress.csv",
-        cv_pattern="../graphs/Kaggle/orig_all_metrics/active_learning_progress_{}.csv",
+        cv_pattern="../graphs/Kaggle/orig_all_metrics/CrossValidation/active_learning_progress_{}.csv",
         output_folder="./plots/Kaggle/original/"
     )
 
@@ -164,7 +164,7 @@ if __name__ == "__main__":
     run_comparison(
         baseline_path="../graphs/Kaggle/merged_all_seed/Baseline/seed_38/training_progress.csv",
         al_path="../graphs/Kaggle/merged_all_seed/ActiveLearning/seed_38/active_learning_progress.csv",
-        cv_pattern="../graphs/Kaggle/merged_all_seed/active_learning_progress_{}.csv",
+        cv_pattern="../graphs/Kaggle/merged_all_seed/CrossValidation/active_learning_progress_{}.csv",
         output_folder="./plots/Kaggle/merged/"
     )
 
