@@ -84,6 +84,12 @@ Below is a detailed explanation of each folder and key files.
 
 ---
 
+## 📁 **input*
+* **hmnist_28_28_L.csv** - HMNIST dataset containing images in table form (28x28 - greyscale)
+* **Train** - Dataset with images used to transform into table numbers in grey scale
+
+---
+
 ## 📁 **HAM10000_statistics**
 
 * **statistics.ipynb** – Computes basic statistics of the HAM10000 dataset. Note that we used hmnist version of HAM10000 that has a diferent distribution of classes. But maintained this statistics for this dataset.
