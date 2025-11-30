@@ -84,7 +84,7 @@ Below is a detailed explanation of each folder and key files.
 
 ---
 
-## 📁 **input*
+## 📁 **input**
 * **hmnist_28_28_L.csv** - HMNIST dataset containing images in table form (28x28 - greyscale)
 * **Train** - Dataset with images used to transform into table numbers in grey scale
 
