@@ -1,6 +1,6 @@
 # Index
 1. Project Overview
-2. Installation & Environment Setuo
+2. Installation & Environment Setup
 3. Folder Structure
 
 ---
