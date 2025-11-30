@@ -1,4 +1,11 @@
-# Project Overview
+# Index
+1. Project Overview
+2. Installation & Environment Setuo
+3. Folder Structure
+
+---
+
+# 1. Project Overview
 
 This repository contains all code, notebooks, and scripts used to train, evaluate, and compare machine-learning models (Kaggle CNN, EfficientNet, Random Forest) on the HAM10000 dataset and a merged dataset. It includes baseline training, Active Learning experiments, Cross-Validation procedures, and final comparison analyses.
 
@@ -6,7 +13,7 @@ The project is structured into several folders, each with a specific purpose: da
 
 ---
 
-# Installation & Environment Setup
+# 2. Installation & Environment Setup
 
 This project can be run using either Conda or a standard Python virtual environment.
 TensorFlow and modAL require **Python 3.11**.
@@ -66,7 +73,7 @@ jupyter notebook
 ```
 
 ---
-# Folder Structure
+# 3. Folder Structure
 
 Below is a detailed explanation of each folder and key files.
 
