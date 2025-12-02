@@ -4,7 +4,7 @@
 3. Folder Structure
 
 ---
-
+ 
 # 1. Project Overview
 
 This repository contains all code, notebooks, and scripts used to train, evaluate, and compare machine-learning models (Kaggle CNN, EfficientNet, Random Forest) on the HAM10000 dataset and a merged dataset. It includes baseline training, Active Learning experiments, Cross-Validation procedures, and final comparison analyses.
